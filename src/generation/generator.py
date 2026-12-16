@@ -7,7 +7,7 @@ client = Groq()
 
 def generate_answer(question, results):
     context = "\n\n".join(
-        f"[Page {chunk['metadata']['page']}]\n{chunk['text']}"
+        f"[{chunk['metadata']['source']}, page {chunk['metadata']['page']}]\n{chunk['text']}"
         for chunk, score in results
     )
 
@@ -15,7 +15,7 @@ def generate_answer(question, results):
         model="openai/gpt-oss-20b",
         messages=[
             {"role": "system", "content": "Answer only from the context. "
-             "Cite page numbers. If it's not there, say you don't know."},
+             "Cite file names and page numbers. If it's not there, say you don't know."},
             {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"},
         ],
     )
