@@ -2,7 +2,7 @@
 
 Upload PDF files and ask questions about them in a chat. Answers are written from the retrieved passages and come with their sources.
 
-**Live demo:** https://your-app-name.streamlit.app
+**Live demo:** [https://your-app-name.streamlit.app](https://rag-on-docsgit-mtatnsxyltgkhffb9h5tpq.streamlit.app)
 
 ## Features
 
