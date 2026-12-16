@@ -1,4 +1,3 @@
-
 def chunk_documents(
     documents: list[dict],
     chunk_size: int = 500,
@@ -9,7 +8,7 @@ def chunk_documents(
         raise ValueError("chunk_size must be positive")
 
     if overlap < 0 or overlap >= chunk_size:
-        raise ValueError("overlap must be between 0 and chunk_size")
+        raise ValueError("overlap must be >= 0 and smaller than chunk_size")
 
     chunks = []
 
@@ -25,21 +24,34 @@ def chunk_documents(
 
             end = min(start + chunk_size, len(text))
 
-            chunk_text = text[start:end]
+            # don't cut a word at the end (space or line break)
+            if end < len(text):
+                space = max(
+                    text.rfind(" ", start, end),
+                    text.rfind("\n", start, end)
+                )
+                if space > start + overlap:
+                    end = space
 
-            chunk = {
-                "text": chunk_text,
+            chunks.append({
+                "text": text[start:end],
                 "metadata": {
                     **metadata,
                     "chunk_index": chunk_index,
                     "start_char": start,
                     "end_char": end
                 }
-            }
+            })
 
-            chunks.append(chunk)
+            # stop at the end of the page (no tiny duplicate)
+            if end == len(text):
+                break
 
             chunk_index += 1
-            start += chunk_size - overlap
+            start = end - overlap
+
+            # don't start in the middle of a word
+            while start < end and not text[start - 1].isspace():
+                start += 1
 
     return chunks
