@@ -1,0 +1,225 @@
+[
+  {
+    "id": 1,
+    "question": "What are the layers, hidden size, attention heads and total parameters of BERT-base?",
+    "expected_answer": "L=12 layers, H=768, A=12 heads, 110M parameters",
+    "source": "bert.pdf",
+    "pages": [
+      3
+    ],
+    "answerable": true
+  },
+  {
+    "id": 2,
+    "question": "How many parallel attention heads does the base Transformer use?",
+    "expected_answer": "8 heads (d_k = d_v = 64)",
+    "source": "attention.pdf",
+    "pages": [
+      5
+    ],
+    "answerable": true
+  },
+  {
+    "id": 3,
+    "question": "What are the default hyperparameters recommended for Adam?",
+    "expected_answer": "alpha=0.001, beta1=0.9, beta2=0.999, epsilon=1e-8",
+    "source": "adam.pdf",
+    "pages": [
+      2
+    ],
+    "answerable": true
+  },
+  {
+    "id": 4,
+    "question": "What top-5 error did the ResNet ensemble reach on ImageNet, and which competition did it win?",
+    "expected_answer": "3.57% top-5 error; 1st place in ILSVRC 2015 classification",
+    "source": "resnet.pdf",
+    "pages": [
+      1,
+      2
+    ],
+    "answerable": true
+  },
+  {
+    "id": 5,
+    "question": "How many parameters does GPT-3 have?",
+    "expected_answer": "175 billion parameters",
+    "source": "gpt3.pdf",
+    "pages": [
+      1,
+      5,
+      8,
+      10,
+      12,
+      16,
+      19,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      31,
+      36,
+      37,
+      38,
+      39,
+      40,
+      46,
+      47,
+      48,
+      63
+    ],
+    "answerable": true
+  },
+  {
+    "id": 6,
+    "question": "What top-5 validation error did the Batch Normalization ensemble reach on ImageNet?",
+    "expected_answer": "4.9% top-5 validation error (4.8% test error)",
+    "source": "dropout_batchnorm.pdf",
+    "pages": [
+      1,
+      7,
+      8
+    ],
+    "answerable": true
+  },
+  {
+    "id": 7,
+    "question": "What ImageNet accuracy does the best Vision Transformer model reach?",
+    "expected_answer": "88.55%",
+    "source": "vit.pdf",
+    "pages": [
+      2,
+      6
+    ],
+    "answerable": true
+  },
+  {
+    "id": 8,
+    "question": "How many warmup steps were used for the learning rate in the Transformer training?",
+    "expected_answer": "4000 warmup steps",
+    "source": "attention.pdf",
+    "pages": [
+      7
+    ],
+    "answerable": true
+  },
+  {
+    "id": 9,
+    "question": "What average Fleiss' Kappa did the multilingual LLM-as-a-Judge study find, and across how many languages?",
+    "expected_answer": "About 0.3, across 25 languages",
+    "source": "2025.findings-emnlp.587.pdf",
+    "pages": [
+      1
+    ],
+    "answerable": true
+  },
+  {
+    "id": 10,
+    "question": "Which three types of tests does QTestBench ask LLMs to generate?",
+    "expected_answer": "Syntactic, semantic and behavioral tests",
+    "source": "research_paper.pdf",
+    "pages": [
+      1,
+      2
+    ],
+    "answerable": true
+  },
+  {
+    "id": 11,
+    "question": "Which two pre-training tasks does BERT use?",
+    "expected_answer": "Masked language model (MLM) and next sentence prediction (NSP)",
+    "source": "bert.pdf",
+    "pages": [
+      2,
+      4
+    ],
+    "answerable": true
+  },
+  {
+    "id": 12,
+    "question": "What is the difference between RAG-Sequence and RAG-Token?",
+    "expected_answer": "RAG-Sequence uses the same retrieved document for every target token; RAG-Token can use a different document for each token",
+    "source": "rag_paper.pdf",
+    "pages": [
+      3
+    ],
+    "answerable": true
+  },
+  {
+    "id": 13,
+    "question": "Which two model architectures does Word2Vec propose?",
+    "expected_answer": "Continuous Bag-of-Words (CBOW) and Skip-gram",
+    "source": "word2vec.pdf",
+    "pages": [
+      4,
+      5
+    ],
+    "answerable": true
+  },
+  {
+    "id": 14,
+    "question": "How are the generator and discriminator related in a GAN?",
+    "expected_answer": "They play a two-player minimax game: G tries to fool D, D tries to tell real data from generated data",
+    "source": "gan.pdf",
+    "pages": [
+      1,
+      3
+    ],
+    "answerable": true
+  },
+  {
+    "id": 15,
+    "question": "How many fault types are injected in the clinical LLM judges fault-injection study?",
+    "expected_answer": "8 fault types (F1 to F8)",
+    "source": "2611.33012v1.pdf",
+    "pages": [
+      4
+    ],
+    "answerable": true
+  },
+  {
+    "id": 16,
+    "question": "What did supervised fine-tuning and GRPO bring to the compact judge model in the French medical QA study?",
+    "expected_answer": "They substantially improved performance and reduced sensitivity to the answer generator, even with limited data",
+    "source": "2026.healing-1.12.pdf",
+    "pages": [
+      1
+    ],
+    "answerable": true
+  },
+  {
+    "id": 17,
+    "question": "How does Stable Diffusion generate images?",
+    "expected_answer": "NOT IN DOCUMENTS: should answer that it does not know",
+    "source": null,
+    "pages": [],
+    "answerable": false
+  },
+  {
+    "id": 18,
+    "question": "What is the default port of the Kubernetes API server?",
+    "expected_answer": "NOT IN DOCUMENTS: should answer that it does not know",
+    "source": null,
+    "pages": [],
+    "answerable": false
+  },
+  {
+    "id": 19,
+    "question": "At what temperature does water boil at sea level?",
+    "expected_answer": "NOT IN DOCUMENTS: should answer that it does not know",
+    "source": null,
+    "pages": [],
+    "answerable": false
+  },
+  {
+    "id": 20,
+    "question": "Who won the Nobel Prize in Physics in 2024?",
+    "expected_answer": "NOT IN DOCUMENTS: should answer that it does not know",
+    "source": null,
+    "pages": [],
+    "answerable": false
+  }
+]

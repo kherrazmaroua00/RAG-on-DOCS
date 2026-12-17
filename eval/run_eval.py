@@ -1,0 +1,154 @@
+"""Measure the RAG engine on eval/questions.json.
+
+Run from the project folder:
+    python -m eval.run_eval --retrieval-only        # fast, no API calls
+    python -m eval.run_eval --name baseline         # full score out of 20
+"""
+import argparse
+import hashlib
+import json
+import time
+from pathlib import Path
+
+import faiss
+
+from src.chunking.text_chunker import chunk_documents
+from src.document_processing.pdf_loader import load_pdf
+from src.embeddings.embedder import embed_chunks
+from src.retrieval.retriever import retrieve
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+QUESTIONS = ROOT / "eval" / "questions.json"
+RESULTS = ROOT / "eval" / "results"
+
+
+def build_index():
+    """Read every PDF in data/ (skipping exact duplicates) and index it."""
+    chunks, seen = [], set()
+
+    for pdf in sorted(DATA.glob("*.pdf")):
+        digest = hashlib.md5(pdf.read_bytes()).hexdigest()
+        if digest in seen:
+            print("Skipping duplicate file:", pdf.name)
+            continue
+        seen.add(digest)
+        chunks.extend(chunk_documents(load_pdf(str(pdf))))
+
+    embeddings = embed_chunks(chunks)
+    index = faiss.IndexFlatIP(embeddings.shape[1])
+    index.add(embeddings)
+
+    print(f"Indexed {len(seen)} documents, {len(chunks)} chunks")
+    return index, chunks
+
+
+def retrieval_hit(question, results):
+    """Did the top chunks include the expected file AND page?"""
+    for chunk, _ in results:
+        meta = chunk["metadata"]
+        if meta["source"] == question["source"] and meta["page"] in question["pages"]:
+            return True
+    return False
+
+
+def with_retry(function, *args, tries=4):
+    """Free API limits can return errors: wait and try again."""
+    for attempt in range(tries):
+        try:
+            return function(*args)
+        except Exception as error:
+            if attempt == tries - 1:
+                raise
+            print("   API error, waiting:", str(error)[:80])
+            time.sleep(20 * (attempt + 1))
+
+
+def judge(question, answer):
+    """Ask the model to grade the answer against the expected one."""
+    from src.generation.generator import client
+
+    if question["answerable"]:
+        rule = "The answer is CORRECT only if it gives the same facts as the expected answer."
+    else:
+        rule = ("The documents do not contain this information. The answer is CORRECT only if "
+                "it says that it does not know or that the information is not in the context.")
+
+    prompt = (
+        f"Question: {question['question']}\n"
+        f"Expected answer: {question['expected_answer']}\n"
+        f"Candidate answer: {answer}\n\n"
+        f"{rule}\nReply with one word: CORRECT or WRONG."
+    )
+
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-20b",
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0,
+    )
+    return response.choices[0].message.content.strip().upper().startswith("CORRECT")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--name", default="baseline", help="name of this run")
+    parser.add_argument("--retrieval-only", action="store_true")
+    parser.add_argument("--pause", type=float, default=7, help="seconds between API calls")
+    args = parser.parse_args()
+
+    questions = json.loads(QUESTIONS.read_text(encoding="utf-8"))
+    index, chunks = build_index()
+
+    rows, passed = [], 0
+
+    for q in questions:
+        results = retrieve(q["question"], index, chunks)
+        hit = retrieval_hit(q, results) if q["answerable"] else None
+        row = {"id": q["id"], "question": q["question"], "retrieval_hit": hit,
+               "retrieved": [f"{c['metadata']['source']} p{c['metadata']['page']}" for c, _ in results]}
+
+        if not args.retrieval_only:
+            from src.generation.generator import generate_answer
+
+            answer = with_retry(generate_answer, q["question"], results)
+            time.sleep(args.pause)
+            correct = with_retry(judge, q, answer)
+            time.sleep(args.pause)
+
+            row.update(answer=answer, answer_correct=correct)
+            # an answerable question also needs the right source retrieved
+            row["passed"] = correct and (hit if q["answerable"] else True)
+            passed += row["passed"]
+
+        rows.append(row)
+
+        status = "-" if hit is None else ("hit" if hit else "MISS")
+        extra = "" if args.retrieval_only else f"  answer={'ok' if row['answer_correct'] else 'WRONG'}"
+        print(f"Q{q['id']:>2}  retrieval={status:<4}{extra}  {q['question'][:55]}")
+
+        if hit is False:  # show what was found instead, to understand the miss
+            print(f"      expected: {q['source']} p{q['pages']}")
+            print(f"      found:    {', '.join(row['retrieved'])}")
+
+    answerable = [r for r in rows if r["retrieval_hit"] is not None]
+    hits = sum(r["retrieval_hit"] for r in answerable)
+
+    print("\n--- Results ---")
+    print(f"Retrieval: {hits}/{len(answerable)} answerable questions found the right file and page")
+
+    summary = {"name": args.name, "retrieval_hits": hits, "retrieval_total": len(answerable)}
+
+    if not args.retrieval_only:
+        print(f"Final score: {passed}/{len(questions)}")
+        summary["score"] = passed
+        summary["total"] = len(questions)
+
+    RESULTS.mkdir(exist_ok=True)
+    out = RESULTS / f"{args.name}.json"
+    out.write_text(json.dumps({"summary": summary, "rows": rows}, indent=2, ensure_ascii=False),
+                   encoding="utf-8")
+    print("Saved:", out.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()
