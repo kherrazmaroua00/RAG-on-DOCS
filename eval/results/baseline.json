@@ -1,8 +1,14 @@
 {
   "summary": {
     "name": "baseline",
-    "retrieval_hits": 12,
+    "mode": "dense",
+    "retrieval_hits": 13,
     "retrieval_total": 16,
+    "grader": "openai/gpt-oss-120b",
+    "pool": 30,
+    "chunk_size": 500,
+    "overlap": 100,
+    "questions": "questions.json",
     "score": 13,
     "total": 20
   },
@@ -18,7 +24,7 @@
         "bert.pdf p9",
         "vit.pdf p5"
       ],
-      "answer": "According to the BERT paper (bert.pdf, page 3), the BERT‑BASE configuration has:\n\n- **Layers (L):** 12  \n- **Hidden size (H):** 768  \n- **Attention heads (A):** 12  \n- **Total parameters:** 110 million  \n\nThese values are given explicitly for the BERT‑BASE model.",
+      "answer": "The BERT‑BASE model has the following configuration:\n\n- **Layers (Transformer blocks):** 12  \n- **Hidden size (H):** 768  \n- **Number of self‑attention heads (A):** 12  \n- **Total trainable parameters:** 110 M  \n\n(See *bert.pdf*, page 3.)",
       "answer_correct": true,
       "passed": true
     },
@@ -33,7 +39,7 @@
         "vit.pdf p20",
         "attention.pdf p2"
       ],
-      "answer": "The base Transformer uses **8 parallel attention heads**【attention.pdf, page 5】.",
+      "answer": "The base Transformer uses **8 parallel attention heads** (h = 8)【attention.pdf, page 5】.",
       "answer_correct": true,
       "passed": true
     },
@@ -48,7 +54,7 @@
         "bert.pdf p14",
         "adam.pdf p5"
       ],
-      "answer": "I’m sorry, but the provided excerpts do not contain any explicit statement of the default hyper‑parameters recommended for Adam. The passages from adam.pdf (page 5 and page 8) and vit.pdf (page 15) discuss hyper‑parameter searches and general properties of Adam, but they do not list the specific default values (e.g., learning rate, β1, β2, ε). Therefore, I don’t have that information from the given context.",
+      "answer": "I don't know.",
       "answer_correct": false,
       "passed": false
     },
@@ -63,7 +69,7 @@
         "dropout_batchnorm.pdf p7",
         "resnet.pdf p6"
       ],
-      "answer": "The ResNet ensemble achieved a **3.57 % top‑5 error rate on the ImageNet test set**【resnet.pdf, page 6】 and it **won first place in the ILSVRC 2015 ImageNet classification competition**【resnet.pdf, page 6】.",
+      "answer": "The ResNet ensemble achieved a **3.57 % top‑5 error** on the ImageNet test set.  With this performance it earned the **first place in the ILSVRC 2015 ImageNet classification competition**【resnet.pdf, page 2】【resnet.pdf, page 6】.",
       "answer_correct": true,
       "passed": true
     },
@@ -78,9 +84,9 @@
         "gpt3.pdf p27",
         "gpt3.pdf p23"
       ],
-      "answer": "GPT‑3’s largest model contains **175 billion parameters**【gpt3.pdf, page 27】.",
-      "answer_correct": true,
-      "passed": true
+      "answer": "I don't know.",
+      "answer_correct": false,
+      "passed": false
     },
     {
       "id": 6,
@@ -93,7 +99,7 @@
         "dropout_batchnorm.pdf p8",
         "dropout_batchnorm.pdf p6"
       ],
-      "answer": "The Batch‑Normalization ensemble achieved a **top‑5 validation error of 4.9 % on ImageNet**【dropout_batchnorm.pdf, page 8】, as reported in the text on page 7 of the paper.",
+      "answer": "The Batch‑Normalized Inception ensemble achieved a top‑5 validation error of **4.9 %** on ImageNet.  \n*(See Table 4 in dropout_batchnorm.pdf, page 8.)*",
       "answer_correct": true,
       "passed": true
     },
@@ -108,7 +114,7 @@
         "vit.pdf p6",
         "vit.pdf p6"
       ],
-      "answer": "The paper reports that the strongest ViT model (ViT‑B/16) pre‑trained on the JFT‑300M data set achieves a **top‑1 ImageNet accuracy of about 86.7 %** (rounded to one decimal place). This figure appears in Table 5 of the paper, which lists the Top‑1 accuracies of ViT models pre‑trained on ImageNet, ImageNet‑21k, and JFT‑300M and fine‑tuned at 384 px resolution【vit.pdf, page 15】.",
+      "answer": "I’m sorry, but the provided excerpts do not contain the ImageNet accuracy of the best Vision Transformer model, so I don’t know the answer.",
       "answer_correct": false,
       "passed": false
     },
@@ -123,7 +129,7 @@
         "vit.pdf p14",
         "bert.pdf p8"
       ],
-      "answer": "The Transformer training used a **warm‑up period of 10 000 steps** for the learning rate.  \n*Source: *vit.pdf*, page 14.",
+      "answer": "The training used **10,000 warm‑up steps** for the learning‑rate schedule【vit.pdf, page 14】.",
       "answer_correct": false,
       "passed": false
     },
@@ -138,24 +144,24 @@
         "2025.findings-emnlp.587.pdf p4",
         "2025.findings-emnlp.587.pdf p4"
       ],
-      "answer": "I don’t know.",
+      "answer": "I’m sorry, but the provided excerpts do not contain an explicit statement of an average Fleiss’ Kappa value or the number of languages over which this average was computed.",
       "answer_correct": false,
       "passed": false
     },
     {
       "id": 10,
       "question": "Which three types of tests does QTestBench ask LLMs to generate?",
-      "retrieval_hit": false,
+      "retrieval_hit": true,
       "retrieved": [
-        "2026.healing-1.12.pdf p9",
-        "rag_paper.pdf p6",
-        "2611.33012v1.pdf p1",
-        "gpt3.pdf p47",
-        "2611.33012v1.pdf p2"
+        "research_paper.pdf p8",
+        "research_paper.pdf p2",
+        "research_paper.pdf p4",
+        "research_paper.pdf p1",
+        "research_paper.pdf p8"
       ],
-      "answer": "I’m sorry, but the provided excerpts do not contain any information about QTestBench or the types of tests it asks LLMs to generate.",
-      "answer_correct": false,
-      "passed": false
+      "answer": "QTestBench instructs the LLM to generate **three types of pytest modules**: **syntactic, semantic, and behavioral** tests【research_paper.pdf, page 4】.",
+      "answer_correct": true,
+      "passed": true
     },
     {
       "id": 11,
@@ -183,7 +189,7 @@
         "rag_paper.pdf p3",
         "rag_paper.pdf p7"
       ],
-      "answer": "**Difference between RAG‑Sequence and RAG‑Token**\n\n| Aspect | RAG‑Sequence | RAG‑Token |\n|--------|--------------|----------|\n| **Document usage** | Uses **one single retrieved document** for generating the entire output sequence. The document is treated as a single latent variable that conditions the whole generation. | Allows **a different retrieved document for each output token**. For every token the model marginalises over the top‑k retrieved documents, effectively using a per‑token document posterior. |\n| **Model formulation** | The probability of the output sequence \\(y\\) given input \\(x\\) is \\(p_{\\text{RAG‑Sequence}}(y|x)=p_{\\theta}(y|x,z)\\) where \\(z\\) is the chosen document; the document is sampled once for the whole sequence. | The probability is approximated as \\(p_{\\text{RAG‑Token}}(y|x)\\approx \\prod_{i=1}^{N}\\sum_{z\\in \\text{top‑}k}p_{\\eta}(z|x)p_{\\theta}(y_i|x,z,y_{1:i-1})\\), i.e., a per‑token marginalisation over documents. |\n| **Typical use** | Preferred when a single evidence document can explain the whole answer (e.g., when a single source covers the required information). | More flexible in open‑domain QA or generation, where different tokens may benefit from different evidence passages. |\n| **Equivalence** | For tasks that can be cast as sequence classification (target length = 1), RAG‑Sequence and RAG‑Token behave identically. | Same as above. |\n\nThese distinctions are described in the paper’s model section on page 3: the RAG‑Sequence model “uses the same retrieved document to generate the complete sequence… treating the retrieved document as a single latent variable,” whereas the RAG‑Token “can predict each target token based on a different document” and marginalises over documents per token. (rag_paper.pdf, page 3)",
+      "answer": "RAG‑Sequence and RAG‑Token differ in how they use the retrieved documents when generating an answer:\n\n| Aspect | RAG‑Sequence | RAG‑Token |\n|--------|--------------|-----------|\n| **Document usage** | Treats the set of retrieved documents as a *single* latent variable and uses **one** document to generate the entire output sequence. | Allows a **different** document to influence each generated token; it marginalizes over the top‑k documents for every token. |\n| **Model behaviour** | The whole answer is conditioned on a single selected document, which can limit flexibility when the answer requires multiple pieces of information. | By conditioning each token on the most relevant document at that step, it can combine evidence from several sources and produce more specific, accurate responses. |\n| **Equivalence** | When the target is a single token (e.g., a classification label), both models become equivalent, but for longer sequences they behave differently. (See “RAG can be used for sequence classification… in which case RAG‑Sequence and RAG‑Token are equivalent.” – page 3). |\n\nThese distinctions are explicitly described on page 3 of the paper: “RAG‑Sequence Model uses the same retrieved document to generate the complete sequence,” and “The second approach, RAG‑Token, can predict each target token based on a different document.”",
       "answer_correct": true,
       "passed": true
     },
@@ -198,7 +204,7 @@
         "bert.pdf p9",
         "word2vec.pdf p7"
       ],
-      "answer": "Word2Vec proposes two neural‑network architectures for learning word vectors:  \n\n1. **Continuous Bag‑of‑Words (CBOW)**  \n2. **Skip‑gram**\n\nThese are shown in Table 3 of the paper, where the CBOW and Skip‑gram models are compared against other architectures (RNNLM, NNLM).  \n*(word2vec.pdf, page 7)*",
+      "answer": "Word2Vec proposes two neural‑network–based word‑vector learning architectures:\n\n1. **CBOW (Continuous Bag‑of‑Words)**  \n2. **Skip‑gram**\n\nThese two models are listed in Table 3 of the paper (word2vec.pdf, page 7).",
       "answer_correct": true,
       "passed": true
     },
@@ -213,7 +219,7 @@
         "gan.pdf p1",
         "gan.pdf p4"
       ],
-      "answer": "In a Generative Adversarial Network (GAN) the **generator G** and the **discriminator D** are two models that play a zero‑sum, minimax game.  \n* **Generator (G)**: learns to transform a simple noise distribution \\(p_z(z)\\) into samples that approximate the data distribution \\(p_{\\text{data}}(x)\\).  \n* **Discriminator (D)**: learns to assign a probability that a given sample comes from the real data rather than from G.  \n\nThey are trained **simultaneously**:  \n* D is updated to maximize its ability to correctly classify real versus generated samples.  \n* G is updated to minimize D’s ability to tell its samples apart from real data, effectively “fooling” D.  \n\nThis adversarial relationship is described in the original paper’s abstract and illustrated in Figure 1.  \n- Abstract, *Generative Adversarial Nets*, [gan.pdf, page 1]  \n- Figure 1 (illustration of the simultaneous training of D and G), [gan.pdf, page 3]",
+      "answer": "The generator \\(G\\) and discriminator \\(D\\) form an **adversarial pair**:  \n* \\(G\\) produces synthetic samples from a noise prior \\(p_z(z)\\) with the goal of making them indistinguishable from real data \\(p_{\\text{data}}(x)\\).  \n* \\(D\\) is trained to assign a high probability to real samples and a low probability to samples produced by \\(G\\).  \n\nThey are updated **simultaneously** in a minimax game where \\(G\\) tries to “fool” \\(D\\) and \\(D\\) tries to correctly discriminate, with the discriminator’s feedback directly shaping the generator’s learning.  \n\n> “We propose a new framework for estimating generative models via an adversarial process, in which we simultaneously train two models: a generative model \\(G\\) that captures the data distribution, and a discriminative model \\(D\\)” – *gan.pdf, page 1*.  \n\n> Figure 1 illustrates the training loop: “Generative adversarial nets are trained by simultaneously updating the discriminative distribution \\(D\\) so that it discriminates between samples from the data generating distribution \\(p_{\\text{data}}\\) and those of the generative distribution \\(p_g\\) (G)” – *gan.pdf, page 3*.",
       "answer_correct": true,
       "passed": true
     },
@@ -228,7 +234,7 @@
         "2611.33012v1.pdf p2",
         "2611.33012v1.pdf p4"
       ],
-      "answer": "The study injects **eight** distinct fault types into the clinical LLM judges fault‑injection test.  \n*Source: 2611.33012v1.pdf, page 2*",
+      "answer": "The fault‑injection study injects **eight distinct fault types** into the clinical LLM judges’ evaluation.  \n- *Source*: 2611.33012v1.pdf, page 2【2611.33012v1.pdf, page 2】",
       "answer_correct": true,
       "passed": true
     },
@@ -243,7 +249,7 @@
         "2026.healing-1.12.pdf p8",
         "2026.healing-1.12.pdf p8"
       ],
-      "answer": "In the French medical QA study, the compact judge model benefited from two fine‑tuning steps:\n\n1. **Supervised Fine‑Tuning (SFT)** – “lightweight SFT and GRPO substantially improve judgment stability and alignment with medical experts” (2026.healing‑1.12.pdf, p. 2).\n\n2. **GRPO** – compared to the base model, GRPO yielded the **largest improvement**. The difference between SFT and GRPO was also significant, confirming that GRPO provides additional corrective effects beyond supervised fine‑tuning (2026.healing‑1.12.pdf, p. 8).",
+      "answer": "**Answer**\n\n- **Supervised fine‑tuning (SFT)**:  \n  • Provided a baseline improvement in the compact judge’s **judgment stability** and its **alignment with medical experts** (2026.healing‑1.12.pdf, page 2).\n\n- **GRPO (generator‑aware reward‑based optimization)**:  \n  • Yielded the **largest improvement** over the base model, adding statistically meaningful gains in **overall correctness** (2026.healing‑1.12.pdf, page 9).  \n  • Offered **additional corrective effects beyond those of SFT**, as the difference between SFT and GRPO was significant (2026.healing‑1.12.pdf, page 8).  \n  • Together with SFT, GRPO further enhanced the judge’s **stability and expert‑alignment** (2026.healing‑1.12.pdf, page 2).",
       "answer_correct": false,
       "passed": false
     },
@@ -258,7 +264,7 @@
         "vit.pdf p15",
         "resnet.pdf p4"
       ],
-      "answer": "I don’t know.",
+      "answer": "I don't know.",
       "answer_correct": true,
       "passed": true
     },
@@ -269,11 +275,11 @@
       "retrieved": [
         "gpt3.pdf p55",
         "gpt3.pdf p55",
+        "research_paper.pdf p4",
         "dropout_batchnorm.pdf p9",
-        "vit.pdf p4",
-        "gpt3.pdf p55"
+        "vit.pdf p4"
       ],
-      "answer": "I’m sorry, but I don’t know that from the provided context.",
+      "answer": "I don’t know.",
       "answer_correct": true,
       "passed": true
     },
@@ -283,12 +289,12 @@
       "retrieval_hit": null,
       "retrieved": [
         "bert.pdf p3",
+        "research_paper.pdf p7",
         "gpt3.pdf p63",
         "gpt3.pdf p63",
-        "gpt3.pdf p63",
-        "gpt3.pdf p54"
+        "gpt3.pdf p63"
       ],
-      "answer": "I don't know.",
+      "answer": "I don't know. The provided context (bert.pdf page 3, research_paper.pdf page 7, gpt3.pdf page 63) does not contain any mention of the boiling point of water at sea level.",
       "answer_correct": true,
       "passed": true
     },
@@ -299,11 +305,11 @@
       "retrieved": [
         "gpt3.pdf p59",
         "vit.pdf p21",
+        "research_paper.pdf p1",
         "gpt3.pdf p34",
-        "rag_paper.pdf p7",
-        "gpt3.pdf p71"
+        "research_paper.pdf p6"
       ],
-      "answer": "I don't know.",
+      "answer": "I don’t know.",
       "answer_correct": true,
       "passed": true
     }

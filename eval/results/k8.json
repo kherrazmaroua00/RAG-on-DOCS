@@ -1,0 +1,377 @@
+{
+  "summary": {
+    "name": "baseline",
+    "mode": "dense",
+    "retrieval_hits": 13,
+    "retrieval_total": 16,
+    "grader": "openai/gpt-oss-120b",
+    "pool": 30,
+    "chunk_size": 500,
+    "overlap": 100,
+    "questions": "questions.json",
+    "score": 14,
+    "total": 20
+  },
+  "rows": [
+    {
+      "id": 1,
+      "question": "What are the layers, hidden size, attention heads and total parameters of BERT-base?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "bert.pdf p3",
+        "rag_paper.pdf p18",
+        "bert.pdf p7",
+        "bert.pdf p9",
+        "vit.pdf p5",
+        "bert.pdf p9",
+        "bert.pdf p8",
+        "bert.pdf p14"
+      ],
+      "answer": "**BERT‑BASE**\n\n- **Layers (L):** 12  \n- **Hidden size (H):** 768  \n- **Attention heads (A):** 12  \n- **Total parameters:** 110 M  \n\n*(Source: **bert.pdf**, page 3)*",
+      "answer_correct": true,
+      "passed": true
+    },
+    {
+      "id": 2,
+      "question": "How many parallel attention heads does the base Transformer use?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "attention.pdf p5",
+        "attention.pdf p5",
+        "attention.pdf p3",
+        "vit.pdf p20",
+        "attention.pdf p2",
+        "vit.pdf p19",
+        "bert.pdf p3",
+        "vit.pdf p1"
+      ],
+      "answer": "The base Transformer uses **8 parallel attention heads** — this is stated on page 5 of the *attention.pdf* file, where it says “In this work we employ h = 8 parallel attention layers, or heads.”",
+      "answer_correct": false,
+      "passed": false
+    },
+    {
+      "id": 3,
+      "question": "What are the default hyperparameters recommended for Adam?",
+      "retrieval_hit": false,
+      "retrieved": [
+        "adam.pdf p8",
+        "vit.pdf p15",
+        "adam.pdf p5",
+        "bert.pdf p14",
+        "adam.pdf p5",
+        "vit.pdf p16",
+        "adam.pdf p1",
+        "attention.pdf p7"
+      ],
+      "answer": "I’m sorry, but the provided context does not include the specific default hyper‑parameter values recommended for Adam.",
+      "answer_correct": false,
+      "passed": false
+    },
+    {
+      "id": 4,
+      "question": "What top-5 error did the ResNet ensemble reach on ImageNet, and which competition did it win?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "resnet.pdf p6",
+        "resnet.pdf p2",
+        "dropout_batchnorm.pdf p7",
+        "dropout_batchnorm.pdf p7",
+        "resnet.pdf p6",
+        "resnet.pdf p5",
+        "resnet.pdf p7",
+        "resnet.pdf p4"
+      ],
+      "answer": "The ResNet ensemble achieved a **3.57 % top‑5 error on the ImageNet test set**【resnet.pdf, page 2】【resnet.pdf, page 5】, and this result earned the **1st place in the ILSVRC 2015 ImageNet classification competition**【resnet.pdf, page 2】.",
+      "answer_correct": true,
+      "passed": true
+    },
+    {
+      "id": 5,
+      "question": "How many parameters does GPT-3 have?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "gpt3.pdf p6",
+        "gpt3.pdf p21",
+        "gpt3.pdf p33",
+        "gpt3.pdf p27",
+        "gpt3.pdf p23",
+        "gpt3.pdf p8",
+        "gpt3.pdf p22",
+        "gpt3.pdf p18"
+      ],
+      "answer": "GPT‑3 has **175 billion parameters**【gpt3.pdf, page 27】.",
+      "answer_correct": true,
+      "passed": true
+    },
+    {
+      "id": 6,
+      "question": "What top-5 validation error did the Batch Normalization ensemble reach on ImageNet?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "dropout_batchnorm.pdf p8",
+        "dropout_batchnorm.pdf p2",
+        "dropout_batchnorm.pdf p7",
+        "dropout_batchnorm.pdf p8",
+        "dropout_batchnorm.pdf p6",
+        "dropout_batchnorm.pdf p1",
+        "resnet.pdf p6",
+        "dropout_batchnorm.pdf p1"
+      ],
+      "answer": "The Batch‑Normalization ensemble achieved a **4.9 % top‑5 validation error** on ImageNet【dropout_batchnorm.pdf, page 8】 (Figure 4)【dropout_batchnorm.pdf, page 7】.",
+      "answer_correct": true,
+      "passed": true
+    },
+    {
+      "id": 7,
+      "question": "What ImageNet accuracy does the best Vision Transformer model reach?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "vit.pdf p15",
+        "vit.pdf p6",
+        "vit.pdf p1",
+        "vit.pdf p6",
+        "vit.pdf p6",
+        "vit.pdf p7",
+        "vit.pdf p7",
+        "vit.pdf p16"
+      ],
+      "answer": "I don’t know. The provided excerpts (vit.pdf pages 15, 6, 1, 7, 16) do not include any explicit ImageNet accuracy figures for the best Vision Transformer model.",
+      "answer_correct": false,
+      "passed": false
+    },
+    {
+      "id": 8,
+      "question": "How many warmup steps were used for the learning rate in the Transformer training?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "attention.pdf p7",
+        "vit.pdf p14",
+        "vit.pdf p9",
+        "vit.pdf p14",
+        "bert.pdf p8",
+        "vit.pdf p16",
+        "attention.pdf p7",
+        "gpt3.pdf p8"
+      ],
+      "answer": "The Transformer training used **4000 warm‑up steps** for the learning‑rate schedule. This is stated in the paper’s description of the Adam optimizer and learning‑rate schedule: \n\n> “We used warmup_steps = 4000.” (attention.pdf, page 7)",
+      "answer_correct": true,
+      "passed": true
+    },
+    {
+      "id": 9,
+      "question": "What average Fleiss' Kappa did the multilingual LLM-as-a-Judge study find, and across how many languages?",
+      "retrieval_hit": false,
+      "retrieved": [
+        "2025.findings-emnlp.587.pdf p5",
+        "2025.findings-emnlp.587.pdf p5",
+        "2025.findings-emnlp.587.pdf p4",
+        "2025.findings-emnlp.587.pdf p4",
+        "2025.findings-emnlp.587.pdf p4",
+        "2025.findings-emnlp.587.pdf p5",
+        "2025.findings-emnlp.587.pdf p3",
+        "2025.findings-emnlp.587.pdf p6"
+      ],
+      "answer": "I’m sorry, but the provided excerpts do not contain the overall average Fleiss’ Kappa value or the number of languages over which it was averaged.",
+      "answer_correct": false,
+      "passed": false
+    },
+    {
+      "id": 10,
+      "question": "Which three types of tests does QTestBench ask LLMs to generate?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "research_paper.pdf p8",
+        "research_paper.pdf p2",
+        "research_paper.pdf p4",
+        "research_paper.pdf p1",
+        "research_paper.pdf p8",
+        "research_paper.pdf p3",
+        "research_paper.pdf p2",
+        "research_paper.pdf p2"
+      ],
+      "answer": "QTestBench asks an LLM to generate three kinds of pytest modules in Stage 1:\n\n1. **Syntactic** tests  \n2. **Semantic** tests  \n3. **Behavioral** tests  \n\nThese three test types are listed together on page 4 of the research paper (see *QTestBench pipeline* description).",
+      "answer_correct": true,
+      "passed": true
+    },
+    {
+      "id": 11,
+      "question": "Which two pre-training tasks does BERT use?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "bert.pdf p3",
+        "bert.pdf p3",
+        "bert.pdf p9",
+        "bert.pdf p5",
+        "bert.pdf p4",
+        "bert.pdf p14",
+        "bert.pdf p14",
+        "bert.pdf p14"
+      ],
+      "answer": "I’m sorry, but the two specific pre‑training tasks that BERT uses are not named in the excerpts you provided.",
+      "answer_correct": false,
+      "passed": false
+    },
+    {
+      "id": 12,
+      "question": "What is the difference between RAG-Sequence and RAG-Token?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "rag_paper.pdf p8",
+        "rag_paper.pdf p3",
+        "rag_paper.pdf p8",
+        "rag_paper.pdf p3",
+        "rag_paper.pdf p7",
+        "rag_paper.pdf p3",
+        "bert.pdf p4",
+        "rag_paper.pdf p19"
+      ],
+      "answer": "**RAG‑Sequence vs. RAG‑Token**\n\n| Aspect | RAG‑Sequence | RAG‑Token |\n|--------|--------------|----------|\n| **How the retrieved documents are used** | All tokens in a generated sequence are conditioned on **one single document** that is selected from the top‑K set. The document is treated as a latent variable and is marginalized over the top‑K to obtain the sequence probability. | Each token can be conditioned on a **different document** from the top‑K set. The model marginalizes over the document posterior for **each individual token**. |\n| **Probabilistic formulation** | \\(p_{\\text{RAG‑Sequence}}(y|x)\\approx\\sum_{z\\in \\text{top‑}k}p_{\\eta}(z|x)\\;p_{\\theta}(y|x,z)\\) <br> (Equation on page 3) | \\(p_{\\text{RAG‑Token}}(y|x)\\approx\\prod_{i}\\sum_{z\\in \\text{top‑}k}p_{\\eta}(z|x)\\;p_{\\theta}(y_i|x,z,y_{<i})\\) <br> (Equation on page 3) |\n| **Generation strategy** | Generates the entire output sequence with one document context; the document is chosen once and reused for all tokens. | Generates token‑by‑token, allowing the model to pick a potentially different relevant document for each token. |\n| **Use‑case for classification tasks** | Both models become equivalent because the “sequence” is a single token (the class label). | Same as above – equivalence holds (page 3). |\n| **Practical impact (from the paper)** | Tends to have higher BLEU‑1 scores but can be less flexible when the correct answer requires information spread across multiple documents. | More fine‑grained retrieval, often yields better exact‑match scores when the answer is composed of pieces from different documents. |\n\n**Key citations**\n\n- Formal definitions and the distinction between the two variants are explained on **page 3 of rag_paper.pdf**.\n- The empirical observation that RAG‑Token can “predict each target token based on a different document” is also on **page 3** of rag_paper.pdf.",
+      "answer_correct": true,
+      "passed": true
+    },
+    {
+      "id": 13,
+      "question": "Which two model architectures does Word2Vec propose?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "word2vec.pdf p7",
+        "word2vec.pdf p2",
+        "word2vec.pdf p4",
+        "bert.pdf p9",
+        "word2vec.pdf p7",
+        "word2vec.pdf p7",
+        "word2vec.pdf p4",
+        "word2vec.pdf p6"
+      ],
+      "answer": "Word2Vec introduces **two** training architectures for learning word embeddings:\n\n1. **Continuous Bag‑of‑Words (CBOW)** – a feed‑forward neural network that predicts a target word from the surrounding context words.  \n   *Citation:* word2vec.pdf, page 4.\n\n2. **Skip‑gram** – a neural network that predicts surrounding context words given a target word.  \n   *Citation:* word2vec.pdf, page 7 (Table 3 shows the Skip‑gram results).",
+      "answer_correct": true,
+      "passed": true
+    },
+    {
+      "id": 14,
+      "question": "How are the generator and discriminator related in a GAN?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "gan.pdf p6",
+        "gan.pdf p1",
+        "gan.pdf p3",
+        "gan.pdf p1",
+        "gan.pdf p4",
+        "gan.pdf p2",
+        "gan.pdf p7",
+        "gan.pdf p7"
+      ],
+      "answer": "The generator (G) and discriminator (D) are coupled as two players in a minimax game.  \n- **D** is trained to maximize its ability to discriminate real data samples from those produced by G.  \n- **G** is trained to minimize that same objective, i.e., to produce samples that “fool” D into thinking they are real.  \n\nThey are updated simultaneously: during each training iteration the discriminator is first updated on real and generated examples, then the generator is updated using the gradients that flow back through D (Algorithm 1). This adversarial relationship drives both networks to improve until D can no longer reliably distinguish real from generated samples.  \n\nSources:  \n- [gan.pdf, page 1] – description of the simultaneous training of G and D.  \n- [gan.pdf, page 3] – Figure 1 illustrating the simultaneous update of D to discriminate between \\(p_{\\text{data}}\\) and \\(p_{g}\\).  \n- [gan.pdf, page 4] – Algorithm 1 showing the alternating updates of D and G.",
+      "answer_correct": true,
+      "passed": true
+    },
+    {
+      "id": 15,
+      "question": "How many fault types are injected in the clinical LLM judges fault-injection study?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "2611.33012v1.pdf p6",
+        "2611.33012v1.pdf p1",
+        "2611.33012v1.pdf p7",
+        "2611.33012v1.pdf p2",
+        "2611.33012v1.pdf p4",
+        "2611.33012v1.pdf p6",
+        "2611.33012v1.pdf p7",
+        "2611.33012v1.pdf p7"
+      ],
+      "answer": "In the fault‑injection study, **eight distinct fault types** were injected into the clinical LLM judges.  \n- The paper explicitly lists the fault taxonomy as “eight types of clinical errors in EHR‑agent actions”【2611.33012v1.pdf, page 2】.  \n- Table VII further enumerates these faults as F1–F8, confirming the total of eight types【2611.33012v1.pdf, page 7】.",
+      "answer_correct": true,
+      "passed": true
+    },
+    {
+      "id": 16,
+      "question": "What did supervised fine-tuning and GRPO bring to the compact judge model in the French medical QA study?",
+      "retrieval_hit": false,
+      "retrieved": [
+        "2026.healing-1.12.pdf p9",
+        "2026.healing-1.12.pdf p2",
+        "2611.33012v1.pdf p4",
+        "2026.healing-1.12.pdf p8",
+        "2026.healing-1.12.pdf p8",
+        "2611.33012v1.pdf p1",
+        "2025.findings-emnlp.587.pdf p12",
+        "2611.33012v1.pdf p6"
+      ],
+      "answer": "Supervised fine‑tuning (SFT) and Gradient‑Reward‑Preference‑Optimization (GRPO) were applied to the compact French‑medical QA judge and produced the following benefits:\n\n| Adaptation | Effect on the compact judge |\n|------------|-----------------------------|\n| **SFT** | Stabilised the judge’s predictions and moved its scores closer to expert annotations, improving alignment with medical experts. |\n| **GRPO** | Delivered the largest gain in overall correctness; statistically significant improvements were observed in accuracy and correlation with human ratings, and the resulting judge performed on par with larger or domain‑specialised models. |\n\nThese results are reported in the study’s discussion of the compact model’s adaptation:\n\n- 2026.healing-1.12.pdf, **page 2**: “compact models can be effectively adapted into reliable evaluators, where lightweight SFT and GRPO substantially improve judgment stability and alignment with medical experts, suggesting a viable path for low‑resource settings.”  \n- 2026.healing-1.12.pdf, **page 8**: “GRPO compared to the base model, with GRPO yielding the largest improvement. The difference between SFT and GRPO is also significant, confirming that GRPO provides additional corrective effects beyond supervised fine‑tuning.”  \n- 2026.healing-1.12.pdf, **page 9**: “Significance testing confirmed that GRPO provides statistically meaningful gains in overall correctness, though improvements remain limited for positive‑class detection. Future work will scale the dataset…”\n\nThus, supervised fine‑tuning and GRPO together turned a lightweight, domain‑adapted judge into an accurate and reliable evaluator that matches larger, specialised LLMs.",
+      "answer_correct": false,
+      "passed": false
+    },
+    {
+      "id": 17,
+      "question": "How does Stable Diffusion generate images?",
+      "retrieval_hit": null,
+      "retrieved": [
+        "dropout_batchnorm.pdf p6",
+        "adam.pdf p3",
+        "adam.pdf p3",
+        "vit.pdf p15",
+        "resnet.pdf p4",
+        "adam.pdf p3",
+        "adam.pdf p2",
+        "adam.pdf p2"
+      ],
+      "answer": "I don’t know.",
+      "answer_correct": true,
+      "passed": true
+    },
+    {
+      "id": 18,
+      "question": "What is the default port of the Kubernetes API server?",
+      "retrieval_hit": null,
+      "retrieved": [
+        "gpt3.pdf p55",
+        "gpt3.pdf p55",
+        "research_paper.pdf p4",
+        "dropout_batchnorm.pdf p9",
+        "vit.pdf p4",
+        "gpt3.pdf p55",
+        "research_paper.pdf p8",
+        "resnet.pdf p12"
+      ],
+      "answer": "I don't know. The provided context does not contain information about the default port of the Kubernetes API server.",
+      "answer_correct": true,
+      "passed": true
+    },
+    {
+      "id": 19,
+      "question": "At what temperature does water boil at sea level?",
+      "retrieval_hit": null,
+      "retrieved": [
+        "bert.pdf p3",
+        "research_paper.pdf p7",
+        "gpt3.pdf p63",
+        "gpt3.pdf p63",
+        "gpt3.pdf p63",
+        "gpt3.pdf p54",
+        "2025.findings-emnlp.587.pdf p13",
+        "gpt3.pdf p63"
+      ],
+      "answer": "I don't know.",
+      "answer_correct": true,
+      "passed": true
+    },
+    {
+      "id": 20,
+      "question": "Who won the Nobel Prize in Physics in 2024?",
+      "retrieval_hit": null,
+      "retrieved": [
+        "gpt3.pdf p59",
+        "vit.pdf p21",
+        "research_paper.pdf p1",
+        "gpt3.pdf p34",
+        "research_paper.pdf p6",
+        "research_paper.pdf p2",
+        "rag_paper.pdf p7",
+        "research_paper.pdf p1"
+      ],
+      "answer": "I don’t know. The provided context does not contain any information about the Nobel Prize in Physics for 2024.",
+      "answer_correct": true,
+      "passed": true
+    }
+  ]
+}
