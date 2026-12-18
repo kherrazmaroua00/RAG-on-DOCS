@@ -1,0 +1,249 @@
+{
+  "summary": {
+    "name": "hybrid_search",
+    "retrieval_hits": 13,
+    "retrieval_total": 16
+  },
+  "rows": [
+    {
+      "id": 1,
+      "question": "What are the layers, hidden size, attention heads and total parameters of BERT-base?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "bert.pdf p3",
+        "rag_paper.pdf p18",
+        "bert.pdf p8",
+        "bert.pdf p9",
+        "vit.pdf p5"
+      ]
+    },
+    {
+      "id": 2,
+      "question": "How many parallel attention heads does the base Transformer use?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "attention.pdf p5",
+        "vit.pdf p8",
+        "vit.pdf p20",
+        "bert.pdf p3",
+        "vit.pdf p8"
+      ]
+    },
+    {
+      "id": 3,
+      "question": "What are the default hyperparameters recommended for Adam?",
+      "retrieval_hit": false,
+      "retrieved": [
+        "vit.pdf p16",
+        "vit.pdf p16",
+        "bert.pdf p13",
+        "adam.pdf p8",
+        "vit.pdf p15"
+      ]
+    },
+    {
+      "id": 4,
+      "question": "What top-5 error did the ResNet ensemble reach on ImageNet, and which competition did it win?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "resnet.pdf p2",
+        "resnet.pdf p6",
+        "dropout_batchnorm.pdf p7",
+        "resnet.pdf p7",
+        "resnet.pdf p6"
+      ]
+    },
+    {
+      "id": 5,
+      "question": "How many parameters does GPT-3 have?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "gpt3.pdf p8",
+        "gpt3.pdf p6",
+        "gpt3.pdf p1",
+        "gpt3.pdf p21",
+        "gpt3.pdf p36"
+      ]
+    },
+    {
+      "id": 6,
+      "question": "What top-5 validation error did the Batch Normalization ensemble reach on ImageNet?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "dropout_batchnorm.pdf p7",
+        "dropout_batchnorm.pdf p2",
+        "dropout_batchnorm.pdf p8",
+        "dropout_batchnorm.pdf p1",
+        "dropout_batchnorm.pdf p8"
+      ]
+    },
+    {
+      "id": 7,
+      "question": "What ImageNet accuracy does the best Vision Transformer model reach?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "vit.pdf p15",
+        "vit.pdf p7",
+        "vit.pdf p6",
+        "vit.pdf p2",
+        "vit.pdf p6"
+      ]
+    },
+    {
+      "id": 8,
+      "question": "How many warmup steps were used for the learning rate in the Transformer training?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "vit.pdf p14",
+        "vit.pdf p14",
+        "attention.pdf p7",
+        "bert.pdf p14",
+        "attention.pdf p7"
+      ]
+    },
+    {
+      "id": 9,
+      "question": "What average Fleiss' Kappa did the multilingual LLM-as-a-Judge study find, and across how many languages?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "2025.findings-emnlp.587.pdf p5",
+        "2025.findings-emnlp.587.pdf p5",
+        "2025.findings-emnlp.587.pdf p4",
+        "2025.findings-emnlp.587.pdf p4",
+        "2025.findings-emnlp.587.pdf p1"
+      ]
+    },
+    {
+      "id": 10,
+      "question": "Which three types of tests does QTestBench ask LLMs to generate?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "research_paper.pdf p1",
+        "research_paper.pdf p1",
+        "research_paper.pdf p1",
+        "research_paper.pdf p2",
+        "research_paper.pdf p2"
+      ]
+    },
+    {
+      "id": 11,
+      "question": "Which two pre-training tasks does BERT use?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "bert.pdf p4",
+        "bert.pdf p14",
+        "bert.pdf p3",
+        "bert.pdf p14",
+        "bert.pdf p5"
+      ]
+    },
+    {
+      "id": 12,
+      "question": "What is the difference between RAG-Sequence and RAG-Token?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "rag_paper.pdf p3",
+        "rag_paper.pdf p3",
+        "rag_paper.pdf p8",
+        "rag_paper.pdf p3",
+        "rag_paper.pdf p8"
+      ]
+    },
+    {
+      "id": 13,
+      "question": "Which two model architectures does Word2Vec propose?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "word2vec.pdf p4",
+        "word2vec.pdf p7",
+        "word2vec.pdf p4",
+        "word2vec.pdf p2",
+        "word2vec.pdf p1"
+      ]
+    },
+    {
+      "id": 14,
+      "question": "How are the generator and discriminator related in a GAN?",
+      "retrieval_hit": true,
+      "retrieved": [
+        "gan.pdf p6",
+        "gan.pdf p5",
+        "gan.pdf p5",
+        "gan.pdf p7",
+        "gan.pdf p1"
+      ]
+    },
+    {
+      "id": 15,
+      "question": "How many fault types are injected in the clinical LLM judges fault-injection study?",
+      "retrieval_hit": false,
+      "retrieved": [
+        "2611.33012v1.pdf p7",
+        "2611.33012v1.pdf p1",
+        "2611.33012v1.pdf p2",
+        "2611.33012v1.pdf p6",
+        "2611.33012v1.pdf p1"
+      ]
+    },
+    {
+      "id": 16,
+      "question": "What did supervised fine-tuning and GRPO bring to the compact judge model in the French medical QA study?",
+      "retrieval_hit": false,
+      "retrieved": [
+        "2026.healing-1.12.pdf p8",
+        "2026.healing-1.12.pdf p3",
+        "2026.healing-1.12.pdf p9",
+        "2026.healing-1.12.pdf p2",
+        "2026.healing-1.12.pdf p2"
+      ]
+    },
+    {
+      "id": 17,
+      "question": "How does Stable Diffusion generate images?",
+      "retrieval_hit": null,
+      "retrieved": [
+        "dropout_batchnorm.pdf p6",
+        "2026.healing-1.12.pdf p2",
+        "adam.pdf p3",
+        "2026.healing-1.12.pdf p6",
+        "adam.pdf p3"
+      ]
+    },
+    {
+      "id": 18,
+      "question": "What is the default port of the Kubernetes API server?",
+      "retrieval_hit": null,
+      "retrieved": [
+        "gpt3.pdf p55",
+        "2611.33012v1.pdf p9",
+        "gpt3.pdf p55",
+        "dropout_batchnorm.pdf p7",
+        "research_paper.pdf p4"
+      ]
+    },
+    {
+      "id": 19,
+      "question": "At what temperature does water boil at sea level?",
+      "retrieval_hit": null,
+      "retrieved": [
+        "bert.pdf p3",
+        "bert.pdf p8",
+        "research_paper.pdf p7",
+        "2611.33012v1.pdf p3",
+        "gpt3.pdf p63"
+      ]
+    },
+    {
+      "id": 20,
+      "question": "Who won the Nobel Prize in Physics in 2024?",
+      "retrieval_hit": null,
+      "retrieved": [
+        "gpt3.pdf p59",
+        "vit.pdf p21",
+        "gpt3.pdf p41",
+        "research_paper.pdf p1",
+        "gpt3.pdf p52"
+      ]
+    }
+  ]
+}

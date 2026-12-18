@@ -3,6 +3,7 @@
 Run from the project folder:
     python -m eval.run_eval --retrieval-only        # fast, no API calls
     python -m eval.run_eval --name baseline         # full score out of 20
+    python -m eval.run_eval --mode hybrid --name hybrid
 """
 import argparse
 import hashlib
@@ -15,6 +16,7 @@ import faiss
 from src.chunking.text_chunker import chunk_documents
 from src.document_processing.pdf_loader import load_pdf
 from src.embeddings.embedder import embed_chunks
+from src.retrieval.hybrid_retriever import build_bm25, hybrid_retrieve
 from src.retrieval.retriever import retrieve
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -93,16 +95,22 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--name", default="baseline", help="name of this run")
     parser.add_argument("--retrieval-only", action="store_true")
+    parser.add_argument("--mode", choices=["dense", "hybrid"], default="dense",
+                        help="dense = embeddings only (baseline), hybrid = embeddings + BM25")
     parser.add_argument("--pause", type=float, default=7, help="seconds between API calls")
     args = parser.parse_args()
 
     questions = json.loads(QUESTIONS.read_text(encoding="utf-8"))
     index, chunks = build_index()
+    bm25 = build_bm25(chunks) if args.mode == "hybrid" else None
 
     rows, passed = [], 0
 
     for q in questions:
-        results = retrieve(q["question"], index, chunks)
+        if args.mode == "hybrid":
+            results = hybrid_retrieve(q["question"], index, chunks, bm25)
+        else:
+            results = retrieve(q["question"], index, chunks)
         hit = retrieval_hit(q, results) if q["answerable"] else None
         row = {"id": q["id"], "question": q["question"], "retrieval_hit": hit,
                "retrieved": [f"{c['metadata']['source']} p{c['metadata']['page']}" for c, _ in results]}
