@@ -1,0 +1,209 @@
+[
+  {
+    "id": 21,
+    "question": "In the original Transformer paper, what BLEU score did the big model reach on the WMT 2014 English-to-German task?",
+    "expected_answer": "28.4 BLEU",
+    "source": "attention.pdf",
+    "pages": [
+      1,
+      8
+    ],
+    "answerable": true
+  },
+  {
+    "id": 22,
+    "question": "Which dropout rate and label smoothing value were used to train the base Transformer?",
+    "expected_answer": "Dropout of 0.1 and label smoothing of 0.1",
+    "source": "attention.pdf",
+    "pages": [
+      8
+    ],
+    "answerable": true
+  },
+  {
+    "id": 23,
+    "question": "What share of the input tokens does BERT hide at random in its masked language model task?",
+    "expected_answer": "15% of the WordPiece tokens",
+    "source": "bert.pdf",
+    "pages": [
+      4,
+      12,
+      13
+    ],
+    "answerable": true
+  },
+  {
+    "id": 24,
+    "question": "How many parameters does the larger BERT model, BERT-large, have?",
+    "expected_answer": "340 million parameters (24 layers, 1024 hidden, 16 heads)",
+    "source": "bert.pdf",
+    "pages": [
+      3
+    ],
+    "answerable": true
+  },
+  {
+    "id": 25,
+    "question": "On which datasets did the authors of the GAN paper train their adversarial nets?",
+    "expected_answer": "MNIST, the Toronto Face Database (TFD) and CIFAR-10",
+    "source": "gan.pdf",
+    "pages": [
+      5
+    ],
+    "answerable": true
+  },
+  {
+    "id": 26,
+    "question": "What is the number of layers of the deepest network the ResNet authors tested on CIFAR-10?",
+    "expected_answer": "1202 layers",
+    "source": "resnet.pdf",
+    "pages": [
+      7,
+      8
+    ],
+    "answerable": true
+  },
+  {
+    "id": 27,
+    "question": "Where does the name of the Adam optimizer come from?",
+    "expected_answer": "It comes from adaptive moment estimation",
+    "source": "adam.pdf",
+    "pages": [
+      1
+    ],
+    "answerable": true
+  },
+  {
+    "id": 28,
+    "question": "According to the Word2Vec paper, which word is closest to vector King minus vector Man plus vector Woman?",
+    "expected_answer": "Queen",
+    "source": "word2vec.pdf",
+    "pages": [
+      2
+    ],
+    "answerable": true
+  },
+  {
+    "id": 29,
+    "question": "How many parameters does the largest Vision Transformer variant, ViT-Huge, have?",
+    "expected_answer": "632 million parameters",
+    "source": "vit.pdf",
+    "pages": [
+      5
+    ],
+    "answerable": true
+  },
+  {
+    "id": 30,
+    "question": "How many tokens can the GPT-3 context window hold?",
+    "expected_answer": "2048 tokens",
+    "source": "gpt3.pdf",
+    "pages": [
+      6,
+      8,
+      10,
+      43
+    ],
+    "answerable": true
+  },
+  {
+    "id": 31,
+    "question": "On how many tokens in total were the GPT-3 models trained?",
+    "expected_answer": "300 billion tokens",
+    "source": "gpt3.pdf",
+    "pages": [
+      8,
+      9
+    ],
+    "answerable": true
+  },
+  {
+    "id": 32,
+    "question": "How does the RAG paper prepare Wikipedia for retrieval, and how many documents does it get?",
+    "expected_answer": "Wikipedia articles are split into disjoint 100-word chunks, giving about 21 million documents",
+    "source": "rag_paper.pdf",
+    "pages": [
+      4,
+      19
+    ],
+    "answerable": true
+  },
+  {
+    "id": 33,
+    "question": "Which problem does Batch Normalization aim to reduce?",
+    "expected_answer": "Internal covariate shift",
+    "source": "dropout_batchnorm.pdf",
+    "pages": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      8
+    ],
+    "answerable": true
+  },
+  {
+    "id": 34,
+    "question": "How many faulty trajectories, error categories and LLM judges does the clinical fault-injection study use?",
+    "expected_answer": "416 faulty trajectories, eight error categories and six judges",
+    "source": "2611.33012v1.pdf",
+    "pages": [
+      1
+    ],
+    "answerable": true
+  },
+  {
+    "id": 35,
+    "question": "What temperature does QTestBench use when it asks the LLM for tests, and does it repair failed tests?",
+    "expected_answer": "Temperature 0.8, with no repair or re-prompt loop",
+    "source": "research_paper.pdf",
+    "pages": [
+      3,
+      4
+    ],
+    "answerable": true
+  },
+  {
+    "id": 36,
+    "question": "Why are metrics like BLEU and ROUGE a poor fit for evaluating medical open-ended question answering?",
+    "expected_answer": "They measure surface similarity, but correctness depends on semantic fidelity, factual accuracy and clinical relevance",
+    "source": "2026.healing-1.12.pdf",
+    "pages": [
+      1
+    ],
+    "answerable": true
+  },
+  {
+    "id": 37,
+    "question": "How do I write a list comprehension in Python?",
+    "expected_answer": "NOT IN DOCUMENTS: should answer that it does not know",
+    "source": null,
+    "pages": [],
+    "answerable": false
+  },
+  {
+    "id": 38,
+    "question": "What is the height of Mount Everest?",
+    "expected_answer": "NOT IN DOCUMENTS: should answer that it does not know",
+    "source": null,
+    "pages": [],
+    "answerable": false
+  },
+  {
+    "id": 39,
+    "question": "Who founded Netflix?",
+    "expected_answer": "NOT IN DOCUMENTS: should answer that it does not know",
+    "source": null,
+    "pages": [],
+    "answerable": false
+  },
+  {
+    "id": 40,
+    "question": "How does gradient boosting work?",
+    "expected_answer": "NOT IN DOCUMENTS: should answer that it does not know",
+    "source": null,
+    "pages": [],
+    "answerable": false
+  }
+]

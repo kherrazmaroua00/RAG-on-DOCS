@@ -4,6 +4,9 @@ Run from the project folder:
     python -m eval.run_eval --retrieval-only        # fast, no API calls
     python -m eval.run_eval --name baseline         # full score out of 20
     python -m eval.run_eval --mode hybrid --name hybrid
+    python -m eval.run_eval --mode rerank --retrieval-only --name rerank_30
+    python -m eval.run_eval --retrieval-only --chunk-size 1000 --overlap 200 --name chunks_1000
+    python -m eval.run_eval --retrieval-only --questions eval/questions_heldout.json --name test_check
 """
 import argparse
 import hashlib
@@ -17,6 +20,7 @@ from src.chunking.text_chunker import chunk_documents
 from src.document_processing.pdf_loader import load_pdf
 from src.embeddings.embedder import embed_chunks
 from src.retrieval.hybrid_retriever import build_bm25, hybrid_retrieve
+from src.retrieval.reranker import rerank_retrieve
 from src.retrieval.retriever import retrieve
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,8 +28,12 @@ DATA = ROOT / "data"
 QUESTIONS = ROOT / "eval" / "questions.json"
 RESULTS = ROOT / "eval" / "results"
 
+# The grader is a different model from the one that writes the answers.
+# Each Groq model has its own free daily limit, so a full run uses 20 requests of each.
+GRADER_MODEL = "openai/gpt-oss-120b"
 
-def build_index():
+
+def build_index(chunk_size=500, overlap=100):
     """Read every PDF in data/ (skipping exact duplicates) and index it."""
     chunks, seen = [], set()
 
@@ -35,13 +43,13 @@ def build_index():
             print("Skipping duplicate file:", pdf.name)
             continue
         seen.add(digest)
-        chunks.extend(chunk_documents(load_pdf(str(pdf))))
+        chunks.extend(chunk_documents(load_pdf(str(pdf)), chunk_size=chunk_size, overlap=overlap))
 
     embeddings = embed_chunks(chunks)
     index = faiss.IndexFlatIP(embeddings.shape[1])
     index.add(embeddings)
 
-    print(f"Indexed {len(seen)} documents, {len(chunks)} chunks")
+    print(f"Indexed {len(seen)} documents, {len(chunks)} chunks (size {chunk_size}, overlap {overlap})")
     return index, chunks
 
 
@@ -84,7 +92,7 @@ def judge(question, answer):
     )
 
     response = client.chat.completions.create(
-        model="openai/gpt-oss-20b",
+        model=GRADER_MODEL,
         messages=[{"role": "user", "content": prompt}],
         temperature=0,
     )
@@ -95,13 +103,18 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--name", default="baseline", help="name of this run")
     parser.add_argument("--retrieval-only", action="store_true")
-    parser.add_argument("--mode", choices=["dense", "hybrid"], default="dense",
-                        help="dense = embeddings only (baseline), hybrid = embeddings + BM25")
+    parser.add_argument("--chunk-size", type=int, default=500, help="characters per chunk")
+    parser.add_argument("--overlap", type=int, default=100, help="characters shared between chunks")
+    parser.add_argument("--questions", default=str(QUESTIONS), help="question file to use")
+    parser.add_argument("--mode", choices=["dense", "hybrid", "rerank"], default="dense",
+                        help="dense = embeddings only (baseline), hybrid = embeddings + BM25, "
+                             "rerank = embeddings + re-ranker")
+    parser.add_argument("--pool", type=int, default=30, help="chunks given to the re-ranker")
     parser.add_argument("--pause", type=float, default=7, help="seconds between API calls")
     args = parser.parse_args()
 
-    questions = json.loads(QUESTIONS.read_text(encoding="utf-8"))
-    index, chunks = build_index()
+    questions = json.loads(Path(args.questions).read_text(encoding="utf-8"))
+    index, chunks = build_index(args.chunk_size, args.overlap)
     bm25 = build_bm25(chunks) if args.mode == "hybrid" else None
 
     rows, passed = [], 0
@@ -109,6 +122,8 @@ def main():
     for q in questions:
         if args.mode == "hybrid":
             results = hybrid_retrieve(q["question"], index, chunks, bm25)
+        elif args.mode == "rerank":
+            results = rerank_retrieve(q["question"], index, chunks, pool=args.pool)
         else:
             results = retrieve(q["question"], index, chunks)
         hit = retrieval_hit(q, results) if q["answerable"] else None
@@ -144,7 +159,10 @@ def main():
     print("\n--- Results ---")
     print(f"Retrieval: {hits}/{len(answerable)} answerable questions found the right file and page")
 
-    summary = {"name": args.name, "retrieval_hits": hits, "retrieval_total": len(answerable)}
+    summary = {"name": args.name, "mode": args.mode, "retrieval_hits": hits,
+               "retrieval_total": len(answerable), "grader": GRADER_MODEL,
+               "pool": args.pool, "chunk_size": args.chunk_size, "overlap": args.overlap,
+               "questions": Path(args.questions).name}
 
     if not args.retrieval_only:
         print(f"Final score: {passed}/{len(questions)}")
